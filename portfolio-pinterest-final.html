@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Créatif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #4a5d4a;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.15);
+            --shadow-hover: rgba(0, 0, 0, 0.25);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--bg-dark);
+            letter-spacing: 1px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 800px;
+            margin: 0 2rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            background: #efefef;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-bar input:focus {
+            outline: 3px solid var(--bg-dark);
+        }
+
+        .user-profile {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Pinterest Masonry Grid */
+        .pinterest-grid {
+            column-count: 5;
+            column-gap: 1rem;
+        }
+
+        @media (max-width: 1400px) {
+            .pinterest-grid {
+                column-count: 4;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .pinterest-grid {
+                column-count: 3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pinterest-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .pinterest-grid {
+                column-count: 1;
+            }
+        }
+
+        /* Pin Card */
+        .pin {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Varied pin sizes for Pinterest feel */
+        .pin.size-small .pin-image {
+            aspect-ratio: 2 / 3;
+        }
+
+        .pin.size-medium .pin-image {
+            aspect-ratio: 2 / 3.5;
+        }
+
+        .pin.size-large .pin-image {
+            aspect-ratio: 2 / 4;
+        }
+
+        .pin:hover {
+            transform: scale(0.98);
+            box-shadow: 0 8px 24px var(--shadow-hover);
+        }
+
+        .pin-image-wrapper {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .pin-image {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Hover Text Overlay - Shows instead of image */
+        .pin-text-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #5a6d5a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            text-align: center;
+        }
+
+        .pin:hover .pin-text-overlay {
+            opacity: 1;
+        }
+
+        .pin:hover .pin-image {
+            opacity: 0;
+        }
+
+        .pin-text-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .pin-text-overlay p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--white);
+            opacity: 0.9;
+        }
+
+        .pin-footer {
+            padding: 0.8rem 1rem;
+            background: white;
+        }
+
+        .pin-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.2rem;
+        }
+
+        .pin-source {
+            font-size: 0.75rem;
+            color: #767676;
+        }
+
+        /* Detail Page */
+        .detail-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .detail-page.active {
+            display: block;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .detail-header {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 8px var(--shadow);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-button {
+            background: var(--bg-dark);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-button:hover {
+            transform: translateX(-3px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-button {
+            background: #efefef;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            background: #e0e0e0;
+        }
+
+        .detail-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 968px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .detail-main-image {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .detail-category {
+            display: inline-block;
+            background: var(--bg-dark);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: var(--bg-dark);
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .detail-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .detail-description p {
+            margin-bottom: 1rem;
+        }
+
+        .detail-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: #333;
+            font-size: 1rem;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .detail-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--bg-dark);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .detail-stats {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem;
+            background: #f8f8f8;
+            border-radius: 16px;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #767676;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Project Gallery Section */
+        .project-gallery {
+            margin-top: 4rem;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            margin-bottom: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 1rem;
+            background: white;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #767676;
+        }
+
+        /* Project Details Section */
+        .project-details {
+            margin-top: 4rem;
+            background: #f8f8f8;
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .project-details h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--bg-dark);
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.6s ease both;
+        }
+
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+        .animate-delay-4 { animation-delay: 0.4s; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg-dark);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3a4d3a;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Portfolio</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Rechercher des projets créatifs...">
+            </div>
+            <div class="user-profile">MP</div>
+        </div>
+    </header>
+
+    <!-- Main Board -->
+    <div id="board" class="main-container">
+        <div class="pinterest-grid">
+            <!-- Pin 1: Soda Pop -->
+            <div class="pin size-large" onclick="openDetail('sodapop')">
+                <div class="pin-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1629198688000-47ed4e31d3f0?w=400&h=600&fit=crop" alt="Soda Pop" class="pin-image">
+                    <div class="pin-text-overlay">
+                        <h3>Soda Pop</h3>
+                        <p>Un projet de branding pétillant qui mélange design vintage et modernité avec une identité visuelle rafraîchissante.</p>
+                    </div>
+                </div>
+                <div class="pin-footer">
+                    <div class="pin-title">Soda Pop</div>
+                    <div class="pin-source">Branding & Design</div>
+                </div>
+            </div>
+
+            <!-- Pin 2: Prisma -->
+            <div class="pin size-small" onclick="openDetail('prisma')">
+                <div class="pin-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=400&h=500&fit=crop" alt="Prisma" class="pin-image">
+                    <div class="pin-text-overlay">
+                        <h3>Prisma</h3>
+                        <p>Une exploration visuelle des couleurs et formes géométriques pour créer une identité moderne et mémorable.</p>
+                    </div>
+                </div>
+                <div class="pin-footer">
+                    <div class="pin-title">Prisma</div>
+                    <div class="pin-source">Visual Identity</div>
+                </div>
+            </div>
+
+            <!-- Pin 3: L'Occitane -->
+            <div class="pin size-medium" onclick="openDetail('loccitane')">
+                <div class="pin-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400&h=700&fit=crop" alt="L'Occitane" class="pin-image">
+                    <div class="pin-text-overlay">
+                        <h3>l'Occitane</h3>
+                        <p>Campagne digitale pour une marque emblématique de cosmétiques naturels avec un storytelling authentique.</p>
+                    </div>
+                </div>
+                <div class="pin-footer">
+                    <div class="pin-title">l'Occitane</div>
+                    <div class="pin-source">Digital Campaign</div>
+                </div>
+            </div>
+
+            <!-- Pin 4: Botani'Kube -->
+            <div class="pin size-large" onclick="openDetail('botanikube')">
+                <div class="pin-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=400&h=550&fit=crop" alt="Botani'Kube" class="pin-image">
+                    <div class="pin-text-overlay">
+                        <h3>Botani'Kube</h3>
+                        <p>Design thinking appliqué à un projet d'innovation durable : créer un potager urbain connecté et esthétique.</p>
+                    </div>
+                </div>
+                <div class="pin-footer">
+                    <div class="pin-title">Botani'Kube</div>
+                    <div class="pin-source">Product Design</div>
+                </div>
+            </div>
+
+            <!-- Pin 5: HITTI -->
+            <div class="pin size-small" onclick="openDetail('hitti')">
+                <div class="pin-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=650&fit=crop" alt="HITTI" class="pin-image">
+                    <div class="pin-text-overlay">
+                        <h3>HITTI</h3>
+                        <p>Stratégie de communication percutante pour une startup tech avec une approche audacieuse et disruptive.</p>
+                    </div>
+                </div>
+                <div class="pin-footer">
+                    <div class="pin-title">HITTI</div>
+                    <div class="pin-source">Communication Strategy</div>
+                </div>
+            </div>
+
+            <!-- Pin 6: REVERB -->
+            <div class="pin size-medium" onclick="openDetail('reverb')">
+                <div class="pin-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400&h=500&fit=crop" alt="REVERB" class="pin-image">
+                    <div class="pin-text-overlay">
+                        <h3>REVERB</h3>
+                        <p>Traduire un univers sonore en identité visuelle : création d'une marque pour une plateforme musicale innovante.</p>
+                    </div>
+                </div>
+                <div class="pin-footer">
+                    <div class="pin-title">REVERB</div>
+                    <div class="pin-source">Brand Identity</div>
+                </div>
+            </div>
+
+            <!-- Pin 7: YUHWA -->
+            <div class="pin size-large" onclick="openDetail('yuhwa')">
+                <div class="pin-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1528991435120-e73e05a58897?w=400&h=600&fit=crop" alt="YUHWA" class="pin-image">
+                    <div class="pin-text-overlay">
+                        <h3>YUHWA</h3>
+                        <p>Fusion entre tradition coréenne et design contemporain pour une marque de cosmétiques K-beauty inspirante.</p>
+                    </div>
+                </div>
+                <div class="pin-footer">
+                    <div class="pin-title">YUHWA</div>
+                    <div class="pin-source">Cultural Branding</div>
+                </div>
+            </div>
+
+            <!-- Pin 8: Pourquoi moi -->
+            <div class="pin size-medium" onclick="openDetail('pourquoimoi')">
+                <div class="pin-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400&h=550&fit=crop" alt="Pourquoi moi" class="pin-image">
+                    <div class="pin-text-overlay">
+                        <h3>Pourquoi moi</h3>
+                        <p>Ma vision créative, mes valeurs et mon approche unique pour contribuer à l'excellence d'Erborian.</p>
+                    </div>
+                </div>
+                <div class="pin-footer">
+                    <div class="pin-title">Pourquoi moi</div>
+                    <div class="pin-source">About Me</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Pages -->
+    
+    <!-- Detail: Soda Pop -->
+    <div id="detail-sodapop" class="detail-page">
+        <div class="detail-header">
+            <button class="back-button" onclick="closeDetail()">
+                <span>←</span>
+                <span>Retour</span>
+            </button>
+            <div class="detail-actions">
+                <button class="action-button">Partager</button>
+                <button class="action-button">Télécharger</button>
+            </div>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid animate-in">
+                <img src="https://images.unsplash.com/photo-1629198688000-47ed4e31d3f0?w=800&h=1000&fit=crop" alt="Soda Pop" class="detail-main-image">
+                
+                <div class="detail-info">
+                    <span class="detail-category">Branding & Design</span>
+                    <h2 class="detail-title">Soda Pop</h2>
+                    
+                    <div class="detail-description">
+                        <p>Remplace ce texte par la description complète de ton projet Soda Pop. Explique le contexte du brief, les objectifs de la marque, et comment tu as développé cette identité visuelle pétillante.</p>
+                        <p>Détaille ton processus créatif : recherches, moodboard, choix typographiques, palette de couleurs, et comment chaque élément contribue à l'identité de la marque.</p>
+                        <p>Parle des résultats obtenus, de l'impact sur le public cible, et des retombées de ce projet.</p>
+                    </div>
+
+                    <div class="detail-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">+150%</span>
+                            <span class="stat-label">Engagement</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">3 mois</span>
+                            <span class="stat-label">Durée</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">5</span>
+                            <span class="stat-label">Livrables</span>
+                        </div>
+                    </div>
+
+                    <ul class="detail-list">
+                        <li>Création de l'identité visuelle complète</li>
+                        <li>Design du logo et déclinaisons</li>
+                        <li>Charte graphique et typographique</li>
+                        <li>Packaging et supports print</li>
+                        <li>Campagne social media</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-gallery animate-in animate-delay-2">
+                <h3 class="gallery-title">Galerie du projet</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=400&h=500&fit=crop" alt="Soda Pop Gallery 1">
+                        <div class="gallery-caption">Logo principal et variations</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1609501676725-7186f017a4b7?w=400&h=500&fit=crop" alt="Soda Pop Gallery 2">
+                        <div class="gallery-caption">Packaging design</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&h=500&fit=crop" alt="Soda Pop Gallery 3">
+                        <div class="gallery-caption">Supports marketing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-details animate-in animate-delay-3">
+                <h3>Détails du projet</h3>
+                <div class="detail-row">
+                    <div class="detail-label">Client</div>
+                    <div class="detail-value">Soda Pop Inc.</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Année</div>
+                    <div class="detail-value">2024</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Rôle</div>
+                    <div class="detail-value">Brand Designer, Directeur Artistique</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Outils</div>
+                    <div class="detail-value">Adobe Illustrator, Photoshop, Figma</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Compétences</div>
+                    <div class="detail-value">Branding, Design graphique, Direction artistique, Stratégie visuelle</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail: Prisma -->
+    <div id="detail-prisma" class="detail-page">
+        <div class="detail-header">
+            <button class="back-button" onclick="closeDetail()">
+                <span>←</span>
+                <span>Retour</span>
+            </button>
+            <div class="detail-actions">
+                <button class="action-button">Partager</button>
+                <button class="action-button">Télécharger</button>
+            </div>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid animate-in">
+                <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?w=800&h=1000&fit=crop" alt="Prisma" class="detail-main-image">
+                
+                <div class="detail-info">
+                    <span class="detail-category">Visual Identity</span>
+                    <h2 class="detail-title">Prisma</h2>
+                    
+                    <div class="detail-description">
+                        <p>Remplace ce texte par la description de ton projet Prisma...</p>
+                    </div>
+
+                    <div class="detail-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">+200%</span>
+                            <span class="stat-label">Visibilité</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">2 mois</span>
+                            <span class="stat-label">Durée</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">8</span>
+                            <span class="stat-label">Livrables</span>
+                        </div>
+                    </div>
+
+                    <ul class="detail-list">
+                        <li>Point clé 1</li>
+                        <li>Point clé 2</li>
+                        <li>Point clé 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-gallery animate-in animate-delay-2">
+                <h3 class="gallery-title">Galerie du projet</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=400&h=500&fit=crop" alt="Gallery 1">
+                        <div class="gallery-caption">Image 1</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1558655146-364adaf1fcc9?w=400&h=500&fit=crop" alt="Gallery 2">
+                        <div class="gallery-caption">Image 2</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=400&h=500&fit=crop" alt="Gallery 3">
+                        <div class="gallery-caption">Image 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail: L'Occitane -->
+    <div id="detail-loccitane" class="detail-page">
+        <div class="detail-header">
+            <button class="back-button" onclick="closeDetail()">
+                <span>←</span>
+                <span>Retour</span>
+            </button>
+            <div class="detail-actions">
+                <button class="action-button">Partager</button>
+                <button class="action-button">Télécharger</button>
+            </div>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid animate-in">
+                <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800&h=1000&fit=crop" alt="L'Occitane" class="detail-main-image">
+                
+                <div class="detail-info">
+                    <span class="detail-category">Digital Campaign</span>
+                    <h2 class="detail-title">l'Occitane</h2>
+                    
+                    <div class="detail-description">
+                        <p>Remplace ce texte par la description de ton projet l'Occitane...</p>
+                    </div>
+
+                    <ul class="detail-list">
+                        <li>Point clé 1</li>
+                        <li>Point clé 2</li>
+                        <li>Point clé 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-gallery animate-in animate-delay-2">
+                <h3 class="gallery-title">Galerie du projet</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=500&fit=crop" alt="Gallery 1">
+                        <div class="gallery-caption">Image 1</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=500&fit=crop" alt="Gallery 2">
+                        <div class="gallery-caption">Image 2</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1556228852-80c03e04b2d8?w=400&h=500&fit=crop" alt="Gallery 3">
+                        <div class="gallery-caption">Image 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail: Botani'Kube -->
+    <div id="detail-botanikube" class="detail-page">
+        <div class="detail-header">
+            <button class="back-button" onclick="closeDetail()">
+                <span>←</span>
+                <span>Retour</span>
+            </button>
+            <div class="detail-actions">
+                <button class="action-button">Partager</button>
+                <button class="action-button">Télécharger</button>
+            </div>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid animate-in">
+                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800&h=1000&fit=crop" alt="Botani'Kube" class="detail-main-image">
+                
+                <div class="detail-info">
+                    <span class="detail-category">Product Design</span>
+                    <h2 class="detail-title">Botani'Kube</h2>
+                    
+                    <div class="detail-description">
+                        <p>Remplace ce texte par la description de ton projet Botani'Kube...</p>
+                    </div>
+
+                    <ul class="detail-list">
+                        <li>Point clé 1</li>
+                        <li>Point clé 2</li>
+                        <li>Point clé 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-gallery animate-in animate-delay-2">
+                <h3 class="gallery-title">Galerie du projet</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&h=500&fit=crop" alt="Gallery 1">
+                        <div class="gallery-caption">Image 1</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=400&h=500&fit=crop" alt="Gallery 2">
+                        <div class="gallery-caption">Image 2</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&h=500&fit=crop" alt="Gallery 3">
+                        <div class="gallery-caption">Image 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail: HITTI -->
+    <div id="detail-hitti" class="detail-page">
+        <div class="detail-header">
+            <button class="back-button" onclick="closeDetail()">
+                <span>←</span>
+                <span>Retour</span>
+            </button>
+            <div class="detail-actions">
+                <button class="action-button">Partager</button>
+                <button class="action-button">Télécharger</button>
+            </div>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid animate-in">
+                <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&h=1000&fit=crop" alt="HITTI" class="detail-main-image">
+                
+                <div class="detail-info">
+                    <span class="detail-category">Communication Strategy</span>
+                    <h2 class="detail-title">HITTI</h2>
+                    
+                    <div class="detail-description">
+                        <p>Remplace ce texte par la description de ton projet HITTI...</p>
+                    </div>
+
+                    <ul class="detail-list">
+                        <li>Point clé 1</li>
+                        <li>Point clé 2</li>
+                        <li>Point clé 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-gallery animate-in animate-delay-2">
+                <h3 class="gallery-title">Galerie du projet</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1551808525-51a94da548ce?w=400&h=500&fit=crop" alt="Gallery 1">
+                        <div class="gallery-caption">Image 1</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1553481187-be93c21490a9?w=400&h=500&fit=crop" alt="Gallery 2">
+                        <div class="gallery-caption">Image 2</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=500&fit=crop" alt="Gallery 3">
+                        <div class="gallery-caption">Image 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail: REVERB -->
+    <div id="detail-reverb" class="detail-page">
+        <div class="detail-header">
+            <button class="back-button" onclick="closeDetail()">
+                <span>←</span>
+                <span>Retour</span>
+            </button>
+            <div class="detail-actions">
+                <button class="action-button">Partager</button>
+                <button class="action-button">Télécharger</button>
+            </div>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid animate-in">
+                <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=800&h=1000&fit=crop" alt="REVERB" class="detail-main-image">
+                
+                <div class="detail-info">
+                    <span class="detail-category">Brand Identity</span>
+                    <h2 class="detail-title">REVERB</h2>
+                    
+                    <div class="detail-description">
+                        <p>Remplace ce texte par la description de ton projet REVERB...</p>
+                    </div>
+
+                    <ul class="detail-list">
+                        <li>Point clé 1</li>
+                        <li>Point clé 2</li>
+                        <li>Point clé 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-gallery animate-in animate-delay-2">
+                <h3 class="gallery-title">Galerie du projet</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&h=500&fit=crop" alt="Gallery 1">
+                        <div class="gallery-caption">Image 1</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?w=400&h=500&fit=crop" alt="Gallery 2">
+                        <div class="gallery-caption">Image 2</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=400&h=500&fit=crop" alt="Gallery 3">
+                        <div class="gallery-caption">Image 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail: YUHWA -->
+    <div id="detail-yuhwa" class="detail-page">
+        <div class="detail-header">
+            <button class="back-button" onclick="closeDetail()">
+                <span>←</span>
+                <span>Retour</span>
+            </button>
+            <div class="detail-actions">
+                <button class="action-button">Partager</button>
+                <button class="action-button">Télécharger</button>
+            </div>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid animate-in">
+                <img src="https://images.unsplash.com/photo-1528991435120-e73e05a58897?w=800&h=1000&fit=crop" alt="YUHWA" class="detail-main-image">
+                
+                <div class="detail-info">
+                    <span class="detail-category">Cultural Branding</span>
+                    <h2 class="detail-title">YUHWA</h2>
+                    
+                    <div class="detail-description">
+                        <p>Remplace ce texte par la description de ton projet YUHWA...</p>
+                    </div>
+
+                    <ul class="detail-list">
+                        <li>Point clé 1</li>
+                        <li>Point clé 2</li>
+                        <li>Point clé 3</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-gallery animate-in animate-delay-2">
+                <h3 class="gallery-title">Galerie du projet</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&h=500&fit=crop" alt="Gallery 1">
+                        <div class="gallery-caption">Image 1</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=500&fit=crop" alt="Gallery 2">
+                        <div class="gallery-caption">Image 2</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=500&fit=crop" alt="Gallery 3">
+                        <div class="gallery-caption">Image 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail: Pourquoi moi -->
+    <div id="detail-pourquoimoi" class="detail-page">
+        <div class="detail-header">
+            <button class="back-button" onclick="closeDetail()">
+                <span>←</span>
+                <span>Retour</span>
+            </button>
+            <div class="detail-actions">
+                <button class="action-button">Partager</button>
+                <button class="action-button">Télécharger</button>
+            </div>
+        </div>
+        
+        <div class="detail-content">
+            <div class="detail-grid animate-in">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=1000&fit=crop" alt="Pourquoi moi" class="detail-main-image">
+                
+                <div class="detail-info">
+                    <span class="detail-category">About Me</span>
+                    <h2 class="detail-title">Pourquoi moi</h2>
+                    
+                    <div class="detail-description">
+                        <p>Remplace ce texte par ta présentation personnelle et pourquoi tu es le/la candidat(e) idéal(e) pour Erborian.</p>
+                        <p>Parle de ta passion pour les cosmétiques, de ta compréhension de la marque Erborian, et de ce que tu peux apporter.</p>
+                    </div>
+
+                    <ul class="detail-list">
+                        <li>Ta force principale</li>
+                        <li>Ton expertise unique</li>
+                        <li>Ta vision pour Erborian</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="project-gallery animate-in animate-delay-2">
+                <h3 class="gallery-title">Mes compétences</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=500&fit=crop" alt="Compétence 1">
+                        <div class="gallery-caption">Design & Créativité</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=500&fit=crop" alt="Compétence 2">
+                        <div class="gallery-caption">Stratégie Marketing</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=500&fit=crop" alt="Compétence 3">
+                        <div class="gallery-caption">Communication</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openDetail(projectId) {
+            const detailPage = document.getElementById('detail-' + projectId);
+            if (detailPage) {
+                detailPage.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function closeDetail() {
+            const detailPages = document.querySelectorAll('.detail-page');
+            detailPages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.body.style.overflow = 'auto';
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeDetail();
+            }
+        });
+    </script>
+</body>
+</html>
